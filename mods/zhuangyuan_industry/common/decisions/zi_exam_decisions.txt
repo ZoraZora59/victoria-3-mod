@@ -1,0 +1,30 @@
+﻿zi_hold_exam = {
+	is_shown = {
+		exists = c:CHI
+		c:CHI ?= this
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = zi_exam_busy_tt
+			NOT = { has_variable = zi_exam_open }
+		}
+		gold_reserves >= 50000
+		custom_tooltip = {
+			text = zi_exam_state_tt
+			OR = {
+				zi_can_offer_machines = yes
+				zi_can_offer_mines = yes
+				zi_owns_exam_state = { REGION = s:STATE_HENAN }
+				zi_can_offer_school = yes
+			}
+		}
+	}
+
+	when_taken = {
+		hidden_effect = { set_variable = zi_exam_open }
+		trigger_event = { id = zi_exam.1 popup = yes }
+	}
+
+	ai_chance = { value = 0 }
+}

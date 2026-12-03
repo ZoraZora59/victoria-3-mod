@@ -1,0 +1,54 @@
+﻿zi_river_dikes = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_harvest_condition_flood_impact_mult = -0.35
+}
+
+zi_canal_works = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_infrastructure_add = 12
+}
+
+zi_practical_school = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	state_pop_qualifications_mult = 0.5
+}
+
+zi_suzhou_tooling_training = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_tooling_workshop_throughput_add = 0.4
+}
+
+zi_suzhou_textile_training = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_textile_mill_throughput_add = 0.4
+}
+
+zi_suzhou_tooling_mastery = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_tooling_workshop_throughput_add = 0.85
+}
+
+zi_suzhou_textile_mastery = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_textile_mill_throughput_add = 0.85
+}
+
+zi_sichuan_tooling_branch = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_tooling_workshop_throughput_add = 0.35
+}
+
+zi_sichuan_textile_branch = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_textile_mill_throughput_add = 0.35
+}
+
+zi_shanxi_coal_survey = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_coal_mine_throughput_add = 0.5
+}
+
+zi_shanxi_iron_survey = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_iron_mine_throughput_add = 0.5
+}

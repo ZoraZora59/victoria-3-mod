@@ -1,9 +1,10 @@
 # 模组索引
 
-当前尚未建立正式模组。确定首个作品的用途和 `slug` 后，在下表添加一行，将作品名链接到同目录下的 `<slug>/README.md`，并移除本句的空库说明。创建路径、命名和打包边界见[目录规范](../repository-layout.md)，一次迭代的工作顺序见[迭代 SOP](../iteration-sop.md)。
+创建路径、命名和打包边界见[目录规范](../repository-layout.md)，一次迭代的工作顺序见[迭代 SOP](../iteration-sop.md)。
 
 | slug | 作品名与项目说明 | 一句话用途 | 依赖的模组或适配对象 |
 | --- | --- | --- | --- |
+| zhuangyuan_industry | [状元办厂](zhuangyuan_industry/README.md) | 大清钦开实学恩科，三年后按上届政绩再批一道旨。 | 无 |
 
 独立作品的依赖栏填“无”。兼容补丁单独登记一行，列出适配对象的 ID。作品版本与游戏适用范围从 `mods/<slug>/.metadata/metadata.json` 读取，详细依赖、DLC 条件和实测记录放在项目说明。
 

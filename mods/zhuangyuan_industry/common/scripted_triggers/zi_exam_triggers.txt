@@ -1,0 +1,44 @@
+﻿# All triggers begin in the commissioning country. Testing its owned states also
+# handles split regions and changes of ownership between the examination and report.
+zi_owns_exam_state = {
+	any_scope_state = { state_region = $REGION$ }
+}
+
+zi_can_develop = {
+	any_scope_state = {
+		state_region = $REGION$
+		can_construct_building = $BUILDING$
+	}
+}
+
+zi_can_offer_machines = {
+	OR = {
+		zi_can_develop = { REGION = s:STATE_SUZHOU BUILDING = building_tooling_workshop }
+		zi_can_develop = { REGION = s:STATE_SUZHOU BUILDING = building_textile_mill }
+	}
+}
+
+zi_can_offer_mines = {
+	OR = {
+		zi_can_develop = { REGION = s:STATE_SHANXI BUILDING = building_coal_mine }
+		zi_can_develop = { REGION = s:STATE_SHANXI BUILDING = building_iron_mine }
+	}
+}
+
+zi_can_offer_school = {
+	OR = {
+		zi_owns_exam_state = { REGION = s:STATE_EASTERN_HUBEI }
+		zi_owns_exam_state = { REGION = s:STATE_SICHUAN }
+	}
+}
+
+# Three years later, use the actual industry or home province chosen at award time.
+zi_can_develop_selected_plan = {
+	trigger_if = {
+		limit = { has_variable = zi_exam_second_plan }
+		zi_can_develop = { REGION = $SECOND_REGION$ BUILDING = $SECOND_BUILDING$ }
+	}
+	trigger_else = {
+		zi_can_develop = { REGION = $FIRST_REGION$ BUILDING = $FIRST_BUILDING$ }
+	}
+}

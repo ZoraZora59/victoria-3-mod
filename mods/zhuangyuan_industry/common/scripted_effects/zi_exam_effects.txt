@@ -1,0 +1,139 @@
+﻿# A missing building is commissioned immediately; an existing one expands through
+# the government queue. Recheck capacity for each level in a multi-level order.
+zi_build_project = {
+	random_scope_state = {
+		limit = {
+			state_region = $REGION$
+			can_construct_building = $BUILDING$
+		}
+		if = {
+			limit = { has_building = $BUILDING$ }
+			while = {
+				count = $QUEUE_LEVELS$
+				if = {
+					limit = { can_construct_building = $BUILDING$ }
+					start_building_construction = $BUILDING$
+				}
+			}
+		}
+		else = {
+			create_building = {
+				building = $BUILDING$
+				add_ownership = {
+					country = { country = root levels = $NEW_LEVELS$ }
+				}
+				reserves = 0.5
+			}
+		}
+	}
+}
+
+# Ordinary one-level projects, including the university established by graduates.
+zi_develop = {
+	zi_build_project = { REGION = $REGION$ BUILDING = $BUILDING$ NEW_LEVELS = 1 QUEUE_LEVELS = 1 }
+}
+
+zi_develop_selected_plan = {
+	if = {
+		limit = { has_variable = zi_exam_second_plan }
+		zi_develop = { REGION = $SECOND_REGION$ BUILDING = $SECOND_BUILDING$ }
+	}
+	else = {
+		zi_develop = { REGION = $FIRST_REGION$ BUILDING = $FIRST_BUILDING$ }
+	}
+}
+
+# A small surviving piece of Shanxi may have fewer than three deposits.
+zi_build_shanxi_mine = {
+	random_scope_state = {
+		limit = { state_region = s:STATE_SHANXI }
+		if = {
+			limit = { bt:$BUILDING$ = bt:building_iron_mine }
+			save_scope_value_as = { name = zi_available_seams value = "num_potential_resources(bt:building_iron_mine)" }
+		}
+		else = {
+			save_scope_value_as = { name = zi_available_seams value = "num_potential_resources(bt:building_coal_mine)" }
+		}
+	}
+	if = {
+		limit = { scope:zi_available_seams >= 3 }
+		zi_build_project = { REGION = s:STATE_SHANXI BUILDING = $BUILDING$ NEW_LEVELS = 3 QUEUE_LEVELS = $QUEUE_LEVELS$ }
+	}
+	else_if = {
+		limit = { scope:zi_available_seams = 2 }
+		zi_build_project = { REGION = s:STATE_SHANXI BUILDING = $BUILDING$ NEW_LEVELS = 2 QUEUE_LEVELS = $QUEUE_LEVELS$ }
+	}
+	else = {
+		zi_build_project = { REGION = s:STATE_SHANXI BUILDING = $BUILDING$ NEW_LEVELS = 1 QUEUE_LEVELS = $QUEUE_LEVELS$ }
+	}
+}
+
+# State scope. A repeat refreshes the term of the same reward.
+zi_renew_modifier = {
+	hidden_effect = {
+		if = {
+			limit = { has_modifier = $MODIFIER$ }
+			remove_modifier = $MODIFIER$
+		}
+	}
+	add_modifier = { name = $MODIFIER$ years = $YEARS$ }
+}
+
+zi_grant_state_modifier = {
+	random_scope_state = {
+		limit = { state_region = $REGION$ }
+		zi_renew_modifier = { MODIFIER = $MODIFIER$ YEARS = $YEARS$ }
+	}
+}
+
+# The advanced charter supersedes training in the same industry. Taking the
+# initial examination again cannot downgrade or stack an active advanced charter.
+zi_commission_suzhou_workshop = {
+	zi_build_project = { REGION = s:STATE_SUZHOU BUILDING = $BUILDING$ NEW_LEVELS = 5 QUEUE_LEVELS = 3 }
+	random_scope_state = {
+		limit = { state_region = s:STATE_SUZHOU }
+		if = {
+			limit = { NOT = { has_modifier = $MASTERY$ } }
+			zi_renew_modifier = { MODIFIER = $TRAINING$ YEARS = 6 }
+		}
+	}
+}
+
+zi_expand_suzhou_workshop = {
+	zi_build_project = { REGION = s:STATE_SUZHOU BUILDING = $BUILDING$ NEW_LEVELS = 5 QUEUE_LEVELS = 3 }
+	random_scope_state = {
+		limit = { state_region = s:STATE_SUZHOU }
+		hidden_effect = {
+			if = {
+				limit = { has_modifier = $TRAINING$ }
+				remove_modifier = $TRAINING$
+			}
+		}
+		zi_renew_modifier = { MODIFIER = $MASTERY$ YEARS = 9 }
+	}
+}
+
+zi_establish_sichuan_branch = {
+	zi_build_project = { REGION = s:STATE_SICHUAN BUILDING = $BUILDING$ NEW_LEVELS = 4 QUEUE_LEVELS = 2 }
+	zi_grant_state_modifier = { REGION = s:STATE_SICHUAN MODIFIER = $MODIFIER$ YEARS = 6 }
+}
+
+zi_authorize_project = {
+	zi_consume_legacy = yes
+	add_treasury = -50000
+	trigger_event = { id = $REPORT$ years = 3 popup = yes }
+}
+
+zi_close_exam = {
+	hidden_effect = {
+		if = {
+			limit = { has_variable = zi_joint_pending }
+			remove_variable = zi_joint_pending
+		}
+		remove_variable = zi_exam_open
+		if = {
+			limit = { has_variable = zi_exam_second_plan }
+			remove_variable = zi_exam_second_plan
+		}
+	}
+}

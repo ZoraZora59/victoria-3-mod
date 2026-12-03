@@ -1,0 +1,677 @@
+﻿namespace = zi_exam
+
+zi_exam.1 = {
+	type = country_event
+	placement = root
+	duration = 3
+
+	title = zi_exam.1.t
+	desc = zi_exam.1.d
+	flavor = zi_exam.1.f
+
+	event_image = { video = "asia_politician_parliament_motion" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = { has_variable = zi_exam_open }
+
+	option = {
+		name = zi_exam.1.a
+		default_option = yes
+		trigger = { zi_can_offer_machines = yes }
+		trigger_event = { id = zi_exam.11 popup = yes }
+	}
+
+	option = {
+		name = zi_exam.1.b
+		trigger = { zi_can_offer_mines = yes }
+		trigger_event = { id = zi_exam.12 popup = yes }
+	}
+
+	option = {
+		name = zi_exam.1.c
+		trigger = { zi_owns_exam_state = { REGION = s:STATE_HENAN } }
+		trigger_event = { id = zi_exam.13 popup = yes }
+	}
+
+	option = {
+		name = zi_exam.1.school
+		trigger = { zi_can_offer_school = yes }
+		trigger_event = { id = zi_exam.14 popup = yes }
+	}
+
+	option = {
+		name = zi_joint_machines_tool
+		trigger = {
+			zi_can_joint_machines = yes
+			NOT = { has_variable = zi_legacy_second_plan }
+		}
+		hidden_effect = { set_variable = zi_joint_pending }
+		trigger_event = { id = zi_exam.12 popup = yes }
+	}
+
+	option = {
+		name = zi_joint_machines_cloth
+		trigger = {
+			zi_can_joint_machines = yes
+			has_variable = zi_legacy_second_plan
+		}
+		hidden_effect = { set_variable = zi_joint_pending }
+		trigger_event = { id = zi_exam.12 popup = yes }
+	}
+
+	option = {
+		name = zi_joint_mines
+		trigger = {
+			zi_can_joint_mines = yes
+		}
+		hidden_effect = { set_variable = zi_joint_pending }
+		trigger_event = { id = zi_exam.11 popup = yes }
+	}
+
+	option = {
+		name = zi_joint_river
+		trigger = {
+			zi_can_joint_river = yes
+		}
+		hidden_effect = { set_variable = zi_joint_pending }
+		trigger_event = { id = zi_exam.14 popup = yes }
+	}
+
+	option = {
+		name = zi_joint_school_hubei
+		trigger = {
+			zi_can_joint_school = yes
+			NOT = { has_variable = zi_legacy_second_plan }
+		}
+		hidden_effect = { set_variable = zi_joint_pending }
+		trigger_event = { id = zi_exam.11 popup = yes }
+	}
+
+	option = {
+		name = zi_joint_school_sichuan
+		trigger = {
+			zi_can_joint_school = yes
+			has_variable = zi_legacy_second_plan
+		}
+		hidden_effect = { set_variable = zi_joint_pending }
+		trigger_event = { id = zi_exam.11 popup = yes }
+	}
+
+	option = {
+		name = zi_postpone_exam
+		zi_close_exam = yes
+	}
+}
+
+zi_exam.11 = {
+	type = country_event
+	placement = root
+	duration = 3
+
+	title = zi_exam.11.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = zi_joint_pending zi_legacy_is = { SOURCE = mines } }
+				desc = zi_exam.11.d_mines
+			}
+			triggered_desc = {
+				trigger = { has_variable = zi_joint_pending zi_legacy_workshop_in_hubei = yes }
+				desc = zi_exam.11.d_school_hubei
+			}
+			triggered_desc = {
+				trigger = { has_variable = zi_joint_pending zi_legacy_is = { SOURCE = school } }
+				desc = zi_exam.11.d_school_sichuan
+			}
+			desc = zi_exam.11.d
+		}
+	}
+	flavor = zi_exam.11.f
+
+	event_image = { video = "southamerica_factory_opening" }
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = { has_variable = zi_exam_open }
+
+	option = {
+		name = zi_exam.11.a
+		default_option = yes
+		trigger = {
+			gold_reserves >= 50000
+			zi_joint_factory_allowed = { BUILDING = building_tooling_workshop }
+			zi_can_develop = { REGION = s:STATE_SUZHOU BUILDING = building_tooling_workshop }
+		}
+		zi_commission_suzhou_workshop = {
+			BUILDING = building_tooling_workshop
+			TRAINING = zi_suzhou_tooling_training
+			MASTERY = zi_suzhou_tooling_mastery
+		}
+		zi_apply_joint_factory = { BUILDING = building_tooling_workshop }
+		zi_authorize_project = { REPORT = zi_exam.21 }
+	}
+
+	option = {
+		name = zi_exam.11.b
+		trigger = {
+			gold_reserves >= 50000
+			zi_joint_factory_allowed = { BUILDING = building_textile_mill }
+			zi_can_develop = { REGION = s:STATE_SUZHOU BUILDING = building_textile_mill }
+		}
+		zi_commission_suzhou_workshop = {
+			BUILDING = building_textile_mill
+			TRAINING = zi_suzhou_textile_training
+			MASTERY = zi_suzhou_textile_mastery
+		}
+		hidden_effect = { set_variable = zi_exam_second_plan }
+		zi_apply_joint_factory = { BUILDING = building_textile_mill }
+		zi_authorize_project = { REPORT = zi_exam.21 }
+	}
+
+	option = {
+		name = zi_postpone_exam
+		zi_close_exam = yes
+	}
+}
+
+zi_exam.12 = {
+	type = country_event
+	placement = root
+	duration = 3
+
+	title = zi_exam.12.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = zi_joint_pending has_variable = zi_legacy_second_plan }
+				desc = zi_exam.12.d_cloth
+			}
+			triggered_desc = {
+				trigger = { has_variable = zi_joint_pending zi_legacy_is = { SOURCE = machines } }
+				desc = zi_exam.12.d_tools
+			}
+			desc = zi_exam.12.d
+		}
+	}
+	flavor = zi_exam.12.f
+
+	event_image = { video = "asia_farmers_market" }
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = { has_variable = zi_exam_open }
+
+	option = {
+		name = zi_exam.12.a
+		default_option = yes
+		trigger = {
+			gold_reserves >= 50000
+			zi_joint_mine_allowed = yes
+			zi_can_develop = { REGION = s:STATE_SHANXI BUILDING = building_coal_mine }
+		}
+		zi_build_shanxi_mine = {
+			BUILDING = building_coal_mine
+			QUEUE_LEVELS = 2
+		}
+		zi_apply_joint_mine = yes
+		zi_authorize_project = { REPORT = zi_exam.22 }
+	}
+
+	option = {
+		name = zi_exam.12.b
+		trigger = {
+			gold_reserves >= 50000
+			zi_joint_mine_allowed = yes
+			zi_can_develop = { REGION = s:STATE_SHANXI BUILDING = building_iron_mine }
+		}
+		zi_build_shanxi_mine = {
+			BUILDING = building_iron_mine
+			QUEUE_LEVELS = 2
+		}
+		hidden_effect = { set_variable = zi_exam_second_plan }
+		zi_apply_joint_mine = yes
+		zi_authorize_project = { REPORT = zi_exam.22 }
+	}
+
+	option = {
+		name = zi_postpone_exam
+		zi_close_exam = yes
+	}
+}
+
+zi_exam.13 = {
+	type = country_event
+	placement = root
+	duration = 3
+
+	title = zi_exam.13.t
+	desc = zi_exam.13.d
+	flavor = zi_exam.13.f
+
+	event_image = { video = "asia_farmers_market" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = { has_variable = zi_exam_open }
+
+	option = {
+		name = zi_exam.13.a
+		default_option = yes
+		trigger = {
+			gold_reserves >= 50000
+			zi_owns_exam_state = { REGION = s:STATE_HENAN }
+		}
+		zi_grant_state_modifier = { REGION = s:STATE_HENAN MODIFIER = zi_river_dikes YEARS = 6 }
+		zi_authorize_project = { REPORT = zi_exam.23 }
+	}
+
+	option = {
+		name = zi_exam.13.b
+		trigger = {
+			gold_reserves >= 50000
+			zi_owns_exam_state = { REGION = s:STATE_HENAN }
+		}
+		zi_grant_state_modifier = { REGION = s:STATE_HENAN MODIFIER = zi_canal_works YEARS = 6 }
+		hidden_effect = { set_variable = zi_exam_second_plan }
+		zi_authorize_project = { REPORT = zi_exam.23 }
+	}
+
+	option = {
+		name = zi_postpone_exam
+		zi_close_exam = yes
+	}
+}
+
+zi_exam.14 = {
+	type = country_event
+	placement = root
+	duration = 3
+
+	title = zi_exam.14.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = zi_joint_pending zi_legacy_is = { SOURCE = river } }
+				desc = zi_exam.14.d_river
+			}
+			desc = zi_exam.14.d
+		}
+	}
+	flavor = zi_exam.14.f
+
+	event_image = { video = "asia_confucianism_shinto" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = { has_variable = zi_exam_open }
+
+	option = {
+		name = zi_exam.14.a
+		default_option = yes
+		trigger = {
+			gold_reserves >= 50000
+			zi_joint_school_allowed = { REGION = s:STATE_EASTERN_HUBEI }
+			zi_owns_exam_state = { REGION = s:STATE_EASTERN_HUBEI }
+		}
+		zi_grant_state_modifier = { REGION = s:STATE_EASTERN_HUBEI MODIFIER = zi_practical_school YEARS = 3 }
+		zi_apply_joint_school = { REGION = s:STATE_EASTERN_HUBEI }
+		zi_authorize_project = { REPORT = zi_exam.24 }
+	}
+
+	option = {
+		name = zi_exam.14.b
+		trigger = {
+			gold_reserves >= 50000
+			zi_joint_school_allowed = { REGION = s:STATE_SICHUAN }
+			zi_owns_exam_state = { REGION = s:STATE_SICHUAN }
+		}
+		zi_grant_state_modifier = { REGION = s:STATE_SICHUAN MODIFIER = zi_practical_school YEARS = 3 }
+		hidden_effect = { set_variable = zi_exam_second_plan }
+		zi_apply_joint_school = { REGION = s:STATE_SICHUAN }
+		zi_authorize_project = { REPORT = zi_exam.24 }
+	}
+
+	option = {
+		name = zi_postpone_exam
+		zi_close_exam = yes
+	}
+}
+
+zi_exam.21 = {
+	type = country_event
+	placement = root
+	duration = 3
+
+	title = zi_exam.21.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = zi_exam_second_plan }
+				desc = zi_exam.21.d_alt
+			}
+			desc = zi_exam.21.d
+		}
+	}
+	flavor = zi_exam.21.f
+
+	event_image = { video = "southamerica_factory_opening" }
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = { has_variable = zi_exam_open }
+
+	option = {
+		name = zi_exam.21.a
+		default_option = yes
+		trigger = {
+			zi_can_develop_selected_plan = {
+				FIRST_REGION = s:STATE_SUZHOU
+				FIRST_BUILDING = building_tooling_workshop
+				SECOND_REGION = s:STATE_SUZHOU
+				SECOND_BUILDING = building_textile_mill
+			}
+		}
+		if = {
+			limit = { has_variable = zi_exam_second_plan }
+			zi_expand_suzhou_workshop = {
+				BUILDING = building_textile_mill
+				TRAINING = zi_suzhou_textile_training
+				MASTERY = zi_suzhou_textile_mastery
+			}
+		}
+		else = {
+			zi_expand_suzhou_workshop = {
+				BUILDING = building_tooling_workshop
+				TRAINING = zi_suzhou_tooling_training
+				MASTERY = zi_suzhou_tooling_mastery
+			}
+		}
+		zi_record_legacy = { SOURCE = machines }
+		custom_tooltip = zi_legacy_unlock_machines
+	}
+
+	option = {
+		name = zi_exam.21.b
+		trigger = {
+			zi_can_develop_selected_plan = {
+				FIRST_REGION = s:STATE_SICHUAN
+				FIRST_BUILDING = building_tooling_workshop
+				SECOND_REGION = s:STATE_SICHUAN
+				SECOND_BUILDING = building_textile_mill
+			}
+		}
+		if = {
+			limit = { has_variable = zi_exam_second_plan }
+			zi_establish_sichuan_branch = { BUILDING = building_textile_mill MODIFIER = zi_sichuan_textile_branch }
+		}
+		else = {
+			zi_establish_sichuan_branch = { BUILDING = building_tooling_workshop MODIFIER = zi_sichuan_tooling_branch }
+		}
+		zi_record_legacy = { SOURCE = machines }
+		custom_tooltip = zi_legacy_unlock_machines
+	}
+
+	option = {
+		name = zi_close_register
+		trigger = {
+			NOR = {
+				zi_can_develop_selected_plan = {
+					FIRST_REGION = s:STATE_SUZHOU
+					FIRST_BUILDING = building_tooling_workshop
+					SECOND_REGION = s:STATE_SUZHOU
+					SECOND_BUILDING = building_textile_mill
+				}
+				zi_can_develop_selected_plan = {
+					FIRST_REGION = s:STATE_SICHUAN
+					FIRST_BUILDING = building_tooling_workshop
+					SECOND_REGION = s:STATE_SICHUAN
+					SECOND_BUILDING = building_textile_mill
+				}
+			}
+		}
+	}
+
+	after = { zi_close_exam = yes }
+}
+
+zi_exam.22 = {
+	type = country_event
+	placement = root
+	duration = 3
+
+	title = zi_exam.22.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = zi_exam_second_plan }
+				desc = zi_exam.22.d_alt
+			}
+			desc = zi_exam.22.d
+		}
+	}
+	flavor = zi_exam.22.f
+
+	event_image = { video = "asia_farmers_market" }
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = { has_variable = zi_exam_open }
+
+	option = {
+		name = zi_exam.22.a
+		default_option = yes
+		trigger = {
+			zi_can_develop_selected_plan = {
+				FIRST_REGION = s:STATE_SHANXI
+				FIRST_BUILDING = building_coal_mine
+				SECOND_REGION = s:STATE_SHANXI
+				SECOND_BUILDING = building_iron_mine
+			}
+		}
+		if = {
+			limit = { has_variable = zi_exam_second_plan }
+			zi_build_shanxi_mine = {
+				BUILDING = building_iron_mine
+				QUEUE_LEVELS = 3
+			}
+		}
+		else = {
+			zi_build_shanxi_mine = {
+				BUILDING = building_coal_mine
+				QUEUE_LEVELS = 3
+			}
+		}
+		zi_record_legacy = { SOURCE = mines }
+		custom_tooltip = zi_legacy_unlock_mines
+	}
+
+	option = {
+		name = zi_exam.22.b
+		trigger = { zi_owns_exam_state = { REGION = s:STATE_SHANXI } }
+		random_scope_state = {
+			limit = { state_region = s:STATE_SHANXI }
+			if = {
+				limit = { root = { has_variable = zi_exam_second_plan } }
+				change_resource_potential = { type = building_iron_mine amount = 15 }
+				zi_renew_modifier = { MODIFIER = zi_shanxi_iron_survey YEARS = 6 }
+			}
+			else = {
+				change_resource_potential = { type = building_coal_mine amount = 15 }
+				zi_renew_modifier = { MODIFIER = zi_shanxi_coal_survey YEARS = 6 }
+			}
+		}
+		zi_record_legacy = { SOURCE = mines }
+		custom_tooltip = zi_legacy_unlock_mines
+	}
+
+	option = {
+		name = zi_close_register
+		trigger = {
+			NOR = {
+				zi_can_develop_selected_plan = {
+					FIRST_REGION = s:STATE_SHANXI
+					FIRST_BUILDING = building_coal_mine
+					SECOND_REGION = s:STATE_SHANXI
+					SECOND_BUILDING = building_iron_mine
+				}
+				zi_owns_exam_state = { REGION = s:STATE_SHANXI }
+			}
+		}
+	}
+
+	after = { zi_close_exam = yes }
+}
+
+zi_exam.23 = {
+	type = country_event
+	placement = root
+	duration = 3
+
+	title = zi_exam.23.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = zi_exam_second_plan }
+				desc = zi_exam.23.d_alt
+			}
+			desc = zi_exam.23.d
+		}
+	}
+	flavor = zi_exam.23.f
+
+	event_image = { video = "asia_farmers_market" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = { has_variable = zi_exam_open }
+
+	option = {
+		name = zi_exam.23.a
+		default_option = yes
+		trigger = { zi_owns_exam_state = { REGION = s:STATE_HENAN } }
+		if = {
+			limit = { has_variable = zi_exam_second_plan }
+			zi_grant_state_modifier = { REGION = s:STATE_HENAN MODIFIER = zi_river_dikes YEARS = 6 }
+		}
+		else = {
+			zi_grant_state_modifier = { REGION = s:STATE_HENAN MODIFIER = zi_canal_works YEARS = 6 }
+		}
+		zi_record_legacy = { SOURCE = river }
+		custom_tooltip = zi_legacy_unlock_river
+	}
+
+	option = {
+		name = zi_exam.23.b
+		trigger = { zi_owns_exam_state = { REGION = s:STATE_SHANDONG } }
+		if = {
+			limit = { has_variable = zi_exam_second_plan }
+			zi_grant_state_modifier = { REGION = s:STATE_SHANDONG MODIFIER = zi_canal_works YEARS = 6 }
+		}
+		else = {
+			zi_grant_state_modifier = { REGION = s:STATE_SHANDONG MODIFIER = zi_river_dikes YEARS = 6 }
+		}
+		zi_record_legacy = { SOURCE = river }
+		custom_tooltip = zi_legacy_unlock_river
+	}
+
+	option = {
+		name = zi_close_register
+		trigger = {
+			NOR = {
+				zi_owns_exam_state = { REGION = s:STATE_HENAN }
+				zi_owns_exam_state = { REGION = s:STATE_SHANDONG }
+			}
+		}
+	}
+
+	after = { zi_close_exam = yes }
+}
+
+zi_exam.24 = {
+	type = country_event
+	placement = root
+	duration = 3
+
+	title = zi_exam.24.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = zi_exam_second_plan }
+				desc = zi_exam.24.d_alt
+			}
+			desc = zi_exam.24.d
+		}
+	}
+	flavor = zi_exam.24.f
+
+	event_image = { video = "asia_confucianism_shinto" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = { has_variable = zi_exam_open }
+
+	option = {
+		name = zi_exam.24.a
+		default_option = yes
+		trigger = {
+			zi_can_develop_selected_plan = {
+				FIRST_REGION = s:STATE_EASTERN_HUBEI
+				FIRST_BUILDING = building_university
+				SECOND_REGION = s:STATE_SICHUAN
+				SECOND_BUILDING = building_university
+			}
+		}
+		zi_develop_selected_plan = {
+			FIRST_REGION = s:STATE_EASTERN_HUBEI
+			FIRST_BUILDING = building_university
+			SECOND_REGION = s:STATE_SICHUAN
+			SECOND_BUILDING = building_university
+		}
+		zi_record_legacy = { SOURCE = school }
+		custom_tooltip = zi_legacy_unlock_school
+	}
+
+	option = {
+		name = zi_exam.24.b
+		trigger = {
+			zi_can_develop_selected_plan = {
+				FIRST_REGION = s:STATE_EASTERN_HUBEI
+				FIRST_BUILDING = building_tooling_workshop
+				SECOND_REGION = s:STATE_SICHUAN
+				SECOND_BUILDING = building_tooling_workshop
+			}
+		}
+		if = {
+			limit = { has_variable = zi_exam_second_plan }
+			zi_build_project = { REGION = s:STATE_SICHUAN BUILDING = building_tooling_workshop NEW_LEVELS = 3 QUEUE_LEVELS = 2 }
+		}
+		else = {
+			zi_build_project = { REGION = s:STATE_EASTERN_HUBEI BUILDING = building_tooling_workshop NEW_LEVELS = 3 QUEUE_LEVELS = 2 }
+		}
+		zi_record_legacy = { SOURCE = school }
+		custom_tooltip = zi_legacy_unlock_school
+	}
+
+	option = {
+		name = zi_close_register
+		trigger = {
+			NOR = {
+				zi_can_develop_selected_plan = {
+					FIRST_REGION = s:STATE_EASTERN_HUBEI
+					FIRST_BUILDING = building_university
+					SECOND_REGION = s:STATE_SICHUAN
+					SECOND_BUILDING = building_university
+				}
+				zi_can_develop_selected_plan = {
+					FIRST_REGION = s:STATE_EASTERN_HUBEI
+					FIRST_BUILDING = building_tooling_workshop
+					SECOND_REGION = s:STATE_SICHUAN
+					SECOND_BUILDING = building_tooling_workshop
+				}
+			}
+		}
+	}
+
+	after = { zi_close_exam = yes }
+}

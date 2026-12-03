@@ -1,0 +1,99 @@
+﻿# All checks begin in the commissioning country. The brief from the last
+# completed report and the choice in the current examination are independent.
+zi_legacy_is = {
+	has_variable = zi_exam_legacy
+	var:zi_exam_legacy ?= flag:$SOURCE$
+}
+
+zi_legacy_workshop_in_hubei = {
+	zi_legacy_is = { SOURCE = school }
+	NOT = { has_variable = zi_legacy_second_plan }
+}
+
+# For a mining legacy the branch always goes to Sichuan. For a school legacy
+# it goes to the graduates' own province, either eastern Hubei or Sichuan.
+zi_legacy_workshop_available = {
+	trigger_if = {
+		limit = { zi_legacy_workshop_in_hubei = yes }
+		zi_can_develop = { REGION = s:STATE_EASTERN_HUBEI BUILDING = $BUILDING$ }
+	}
+	trigger_else = {
+		zi_can_develop = { REGION = s:STATE_SICHUAN BUILDING = $BUILDING$ }
+	}
+}
+
+zi_legacy_workshop_pair_available = {
+	zi_can_develop = { REGION = s:STATE_SUZHOU BUILDING = $BUILDING$ }
+	zi_legacy_workshop_available = { BUILDING = $BUILDING$ }
+}
+
+zi_legacy_can_pair_factories = {
+	OR = {
+		zi_legacy_workshop_pair_available = { BUILDING = building_tooling_workshop }
+		zi_legacy_workshop_pair_available = { BUILDING = building_textile_mill }
+	}
+}
+
+zi_legacy_shanxi_workshop_available = {
+	trigger_if = {
+		limit = { has_variable = zi_legacy_second_plan }
+		zi_can_develop = { REGION = s:STATE_SHANXI BUILDING = building_textile_mill }
+	}
+	trigger_else = {
+		zi_can_develop = { REGION = s:STATE_SHANXI BUILDING = building_tooling_workshop }
+	}
+}
+
+# Subject selection. Each name here denotes the previous examination.
+zi_can_joint_machines = {
+	zi_legacy_is = { SOURCE = machines }
+	zi_can_offer_mines = yes
+	zi_legacy_shanxi_workshop_available = yes
+}
+
+zi_can_joint_mines = {
+	zi_legacy_is = { SOURCE = mines }
+	zi_legacy_can_pair_factories = yes
+}
+
+zi_can_joint_river = {
+	zi_legacy_is = { SOURCE = river }
+	OR = {
+		zi_can_develop = { REGION = s:STATE_EASTERN_HUBEI BUILDING = building_university }
+		zi_can_develop = { REGION = s:STATE_SICHUAN BUILDING = building_university }
+	}
+}
+
+zi_can_joint_school = {
+	zi_legacy_is = { SOURCE = school }
+	zi_legacy_can_pair_factories = yes
+}
+
+# Recheck the actual bonus destination at appropriation, even if a state
+# changed hands while the event was open. Ordinary projects need no bonus.
+zi_joint_factory_allowed = {
+	trigger_if = {
+		limit = { has_variable = zi_joint_pending }
+		OR = {
+			zi_legacy_is = { SOURCE = mines }
+			zi_legacy_is = { SOURCE = school }
+		}
+		zi_legacy_workshop_available = { BUILDING = $BUILDING$ }
+	}
+}
+
+zi_joint_mine_allowed = {
+	trigger_if = {
+		limit = { has_variable = zi_joint_pending }
+		zi_legacy_is = { SOURCE = machines }
+		zi_legacy_shanxi_workshop_available = yes
+	}
+}
+
+zi_joint_school_allowed = {
+	trigger_if = {
+		limit = { has_variable = zi_joint_pending }
+		zi_legacy_is = { SOURCE = river }
+		zi_can_develop = { REGION = $REGION$ BUILDING = building_university }
+	}
+}

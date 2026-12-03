@@ -1,0 +1,12 @@
+{
+  "name": "状元办厂",
+  "id": "zhuangyuan_industry",
+  "version": "0.1.0",
+  "supported_game_version": "1.15.3",
+  "short_description": "大清殿试改考实务。在苏州办厂、山西开矿、河南治河，或延师入楚蜀。三年后重开朱卷，由你裁定下一步。",
+  "tags": [],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}

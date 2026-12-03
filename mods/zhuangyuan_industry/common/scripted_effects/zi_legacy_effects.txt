@@ -1,0 +1,67 @@
+﻿# Record the project that actually reached a successful report. The previous
+# examination's branch must survive the clearing of zi_exam_second_plan.
+zi_record_legacy = {
+	hidden_effect = {
+		set_variable = { name = zi_exam_legacy value = flag:$SOURCE$ }
+		if = {
+			limit = { has_variable = zi_exam_second_plan }
+			set_variable = zi_legacy_second_plan
+		}
+		else_if = {
+			limit = { has_variable = zi_legacy_second_plan }
+			remove_variable = zi_legacy_second_plan
+		}
+	}
+}
+
+# Only a funded project spends the brief. Deferring clears the draft
+# selection in zi_close_exam but leaves the previous report on the desk.
+zi_consume_legacy = {
+	hidden_effect = {
+		if = {
+			limit = { has_variable = zi_joint_pending }
+			remove_variable = zi_joint_pending
+		}
+		if = {
+			limit = { has_variable = zi_exam_legacy }
+			remove_variable = zi_exam_legacy
+		}
+		if = {
+			limit = { has_variable = zi_legacy_second_plan }
+			remove_variable = zi_legacy_second_plan
+		}
+	}
+}
+
+zi_apply_joint_factory = {
+	if = {
+		limit = { has_variable = zi_joint_pending }
+		if = {
+			limit = { zi_legacy_workshop_in_hubei = yes }
+			zi_build_project = { REGION = s:STATE_EASTERN_HUBEI BUILDING = $BUILDING$ NEW_LEVELS = 3 QUEUE_LEVELS = 2 }
+		}
+		else = {
+			zi_build_project = { REGION = s:STATE_SICHUAN BUILDING = $BUILDING$ NEW_LEVELS = 3 QUEUE_LEVELS = 2 }
+		}
+	}
+}
+
+zi_apply_joint_mine = {
+	if = {
+		limit = { has_variable = zi_joint_pending }
+		if = {
+			limit = { has_variable = zi_legacy_second_plan }
+			zi_build_project = { REGION = s:STATE_SHANXI BUILDING = building_textile_mill NEW_LEVELS = 3 QUEUE_LEVELS = 2 }
+		}
+		else = {
+			zi_build_project = { REGION = s:STATE_SHANXI BUILDING = building_tooling_workshop NEW_LEVELS = 3 QUEUE_LEVELS = 2 }
+		}
+	}
+}
+
+zi_apply_joint_school = {
+	if = {
+		limit = { has_variable = zi_joint_pending }
+		zi_build_project = { REGION = $REGION$ BUILDING = building_university NEW_LEVELS = 1 QUEUE_LEVELS = 1 }
+	}
+}

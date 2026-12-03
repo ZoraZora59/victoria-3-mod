@@ -4,6 +4,10 @@
 
 维多利亚 3 的版本、资料来源、MCP 和开发流程见 [README](README.md)。处理模组任务时可使用项目技能 [victoria3-modding](.agents/skills/victoria3-modding/SKILL.md)。
 
+## 代码提交
+
+本项目后续完成的改动默认提交并推送到 Git 远端 `origin`，对应 [ZoraZora59/victoria-3-mod](https://github.com/ZoraZora59/victoria-3-mod)。
+
 ## 隐藏启动程序
 
 使用隐藏窗口启动程序前，先在聊天里告诉用户将启动哪个程序、要做什么、是否可能播放声音。如果无法确定音频行为，明确说明。任务结束时，核实所启动进程的状态，并在聊天中告知进程是否已经退出。

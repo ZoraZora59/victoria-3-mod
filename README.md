@@ -1,6 +1,10 @@
 # 维多利亚 3 模组开发仓库
 
-本仓库用于在 Windows 上开发《维多利亚 3》模组。2026-12-03 核实的开发基线为 **1.15.3（Ivan-Chai），Steam Build 27028128**。当前阶段已备好原版检索、简中本地化、脚本文档、静态校验和 DDS 转换。正式模组确定名称和玩法后放入 `mods/<slug>/`。[Paradox 的 1.15.3 补丁说明](https://store.steampowered.com/news/app/529340/view/680768104678034493)
+本仓库用于在 Windows 上开发多个《维多利亚 3》模组。每个模组用稳定的 `slug` 标识，游戏加载的文件放在 `mods/<slug>/`，设计和迭代记录放在 `docs/mods/<slug>/`。各模组独立验收、定版本和发布，共用原版检索、静态校验和美术工具。
+
+从[模组索引](docs/mods/README.md)选择要改的作品。首次立项按[目录规范](docs/repository-layout.md)确定标识和文件位置；后续开发、测试、发布和回退按[迭代 SOP](docs/iteration-sop.md)执行。
+
+2026-12-04 核实的本机开发基线为 **1.15.3（Ivan-Chai），Steam Build 27028128**。每个模组的兼容范围见其项目说明。[Paradox 的 1.15.3 补丁说明](https://store.steampowered.com/news/app/529340/view/680768104678034493)
 
 | 开发任务 | 从这里开始 |
 | --- | --- |
@@ -59,7 +63,7 @@ python -X utf8 tools/tiger.py install
 python -X utf8 scripts/setup_texconv.py
 ```
 
-确定题材后，用实际的目录标识及中文名称替换示例参数。生成器写入 `mods/<slug>/.metadata/metadata.json`，默认读取本机补丁版本。然后从[开发手册](docs/modding-guide.md)选择对应的原版链，添加最小改动，运行检查，再用独立播放集验收。
+确定题材后，用实际的目录标识及中文名称替换示例参数。生成器写入 `mods/<slug>/.metadata/metadata.json`，默认读取本机补丁版本。按[模组索引](docs/mods/README.md)登记并建立项目说明，再从[开发手册](docs/modding-guide.md)选择对应的原版链，添加首个可验收的改动。
 
 ```powershell
 python -X utf8 scripts/new_mod.py my_industry --name '我的工业模组'

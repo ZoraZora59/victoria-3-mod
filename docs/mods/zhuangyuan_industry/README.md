@@ -24,7 +24,7 @@
 
 ## 安装与兼容
 
-将完整的 `mods/zhuangyuan_industry/` 放入《维多利亚 3》用户目录的 `mod/`，或把本地发布包解压至 `mod/zhuangyuan_industry/`。目录下应直接看到 `.metadata/metadata.json`、`common/`、`events/` 和 `localization/`。在启动器的播放集中启用「状元办厂」，使用大清进入游戏。
+在 [Steam 创意工坊订阅「状元办厂」](https://steamcommunity.com/sharedfiles/filedetails/?id=3850223972)，等待 Steam 下载完成，在维多利亚 3 启动器的播放集中启用 Steam 来源的「状元办厂」，以大清进入游戏。首次开科需要 £50,000 国库储备。
 
 | 项目 | 范围 |
 | --- | --- |
@@ -38,7 +38,11 @@
 
 ## 0.1.0 发布交付
 
-2026-12-04 已将发布提交 `338c1d0` 和标签 `zhuangyuan_industry/v0.1.0` 推送至 `origin`。本地交付包为 `dist/zhuangyuan_industry-0.1.0.zip`，SHA-256 为 `e0285b3059499cac16be2476e9554ad49a03a4dfcc525f85acbfa5a97326ef7c`。Steam 创意工坊尚未上架。
+2026-12-04 已将 0.1.0 公开发布至维多利亚 3 的 Steam 创意工坊。条目 ID 为 `3850223972`，后续更新沿用此 ID。未登录的访问者可以查看作品介绍、适用游戏版本、DLC 要求及首版更新说明。[工坊作品页](https://steamcommunity.com/sharedfiles/filedetails/?id=3850223972) · [工坊改动说明](https://steamcommunity.com/sharedfiles/filedetails/changelog/3850223972)
+
+发布提交为 `338c1d0`，标签为 `zhuangyuan_industry/v0.1.0`。本地交付包为 `dist/zhuangyuan_industry-0.1.0.zip`，SHA-256 为 `e0285b3059499cac16be2476e9554ad49a03a4dfcc525f85acbfa5a97326ef7c`。
+
+玩家账户已订阅。Steam 库实际下载的 10 个文件逐一与交付包核对，路径和 SHA-256 全部一致。用订阅目录作为唯一作品来源，关闭全部 DLC，在独立测试局从 1836 年大清开局推进至 3 月 1 日。80 项跨届断言全部通过，简中决议和会办题正确载入，日志无本模组相关错误。本机当前播放集 `Initial playset` 的第 6 位启用 Steam 版，原有五个模组的顺序与状态已核对。开发时安装在游戏用户目录的本地副本已移入回收站。
 
 首次推送前测试了与交付包内容相同的本地安装副本。随后从正式 ZIP 解包，逐字节核对标签中的全部 10 个文件，再以解包目录作为独立播放集的模组根。关闭全部 DLC，从 1836 年大清开局推进至 3 月 1 日，80 项跨届检查全过，日志无产品或测试脚本相关错误。
 

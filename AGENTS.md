@@ -8,6 +8,8 @@
 
 先从[模组索引](docs/mods/README.md)定位目标，阅读该模组的项目说明。新模组的标识、加载根和文档位置遵循[目录规范](docs/repository-layout.md)。改动、验收与独立发布按[迭代 SOP](docs/iteration-sop.md)执行。涉及其他模组或共享工具时，在迭代记录中写明受影响的模组与验证结果。
 
+用户要求制作或更新可玩模组时，默认完成[单个模组发布](docs/iteration-sop.md#单个模组发布)全流程。交付以玩家账户能从 Steam 创意工坊订阅并在播放集中玩到已验收版本为准，核实下载文件、实机效果和开发副本清理后再报完成。用户明确指定仅设计、调研或本地试做时，以指定范围为准。
+
 ## 代码提交
 
 本项目后续完成的改动默认提交并推送到 Git 远端 `origin`，对应 [ZoraZora59/victoria-3-mod](https://github.com/ZoraZora59/victoria-3-mod)。

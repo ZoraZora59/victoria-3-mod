@@ -6,3 +6,8 @@
  je_qing_industrial_drive_reason: "山西的炉火已点起来了。要让各省也用得上机器，全国须有 20 级铁矿、10 级煤矿和 12 级工艺装备工坊。三项均达标后，全国矿井与制造业吞吐量提高 15%，持续八年。\n\n山西的木材与铁可就地制成锻铁工具。研究「城镇规划」后，建造部门可改用铁框架结构建筑，成为铁和工具的大买家。"
  qing_industrial_drive_mobilization: "实业总局工程拨款"
  qing_industrial_drive_dividend: "各省机器工业成势"
+ qing_industrial_drive_reform_cabinet: "设立实业内阁"
+ qing_industrial_drive_reform_cabinet_desc: "山西已经开工，各地商会也请朝廷给办厂的人一个议政席位。颁行《商会参政章程》，请实业家入阁，士大夫下野。若在位君主原属士大夫，他将转而支持实业家。\n\n法律条件允许时，农奴制改为农民产权，传统主义改为经济干预。新阁另得十年授权，期满后商会仍有参政权。"
+ qing_industrial_drive_reform_legislation_tt: "若朝廷正在审议本次要改动的土地或经济法律，须先结束该项立法。"
+ qing_industrial_drive_chamber_charter: "商会参政章程"
+ qing_industrial_drive_industrial_cabinet: "实业内阁十年授权"

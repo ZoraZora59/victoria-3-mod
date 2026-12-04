@@ -23,3 +23,38 @@
 
 	ai_chance = { value = 0 }
 }
+
+qing_industrial_drive_reform_cabinet = {
+	is_shown = {
+		exists = c:CHI
+		c:CHI ?= this
+		has_variable = qing_industrial_drive_started
+		NOT = { has_variable = qing_industrial_drive_cabinet_reformed }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = qing_industrial_drive_reform_legislation_tt
+			trigger_if = {
+				limit = { exists = currently_enacting_law }
+				NOR = {
+					AND = {
+						has_law = law_type:law_serfdom
+						currently_enacting_law.law_type = { is_same_law_group_as = law_type:law_serfdom }
+					}
+					AND = {
+						has_law = law_type:law_traditionalism
+						currently_enacting_law.law_type = { is_same_law_group_as = law_type:law_traditionalism }
+					}
+				}
+			}
+		}
+	}
+
+	when_taken = {
+		hidden_effect = { set_variable = qing_industrial_drive_cabinet_reformed }
+		qing_industrial_drive_transfer_power = yes
+	}
+
+	ai_chance = { value = 0 }
+}

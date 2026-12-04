@@ -1,0 +1,33 @@
+﻿# Country scope. Keep coalition partners in place when the Qing court changes hands.
+qing_industrial_drive_transfer_power = {
+	# Interventionism excludes serfdom. Check each target law after the preceding reform.
+	if = {
+		limit = {
+			has_law = law_type:law_serfdom
+			any_law = { type = law_type:law_peasant_proprietorship law_is_available = yes }
+		}
+		activate_law = law_type:law_peasant_proprietorship
+	}
+	if = {
+		limit = {
+			has_law = law_type:law_traditionalism
+			any_law = { type = law_type:law_interventionism law_is_available = yes }
+		}
+		activate_law = law_type:law_interventionism
+	}
+	add_modifier = { name = qing_industrial_drive_chamber_charter }
+	add_modifier = { name = qing_industrial_drive_industrial_cabinet years = 10 }
+	if = {
+		limit = { has_law = law_type:law_monarchy ruler.interest_group ?= ig:ig_landowners }
+		ruler = { set_interest_group = owner.ig:ig_industrialists }
+	}
+	recalculate_pop_ig_support = yes
+	if = {
+		limit = { NOT = { has_ruling_interest_group = ig_industrialists } }
+		ig:ig_industrialists = { add_ruling_interest_group = yes }
+	}
+	if = {
+		limit = { has_ruling_interest_group = ig_landowners }
+		ig:ig_landowners = { remove_ruling_interest_group = yes }
+	}
+}

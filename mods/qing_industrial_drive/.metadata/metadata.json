@@ -1,9 +1,9 @@
 {
   "name": "大清实业兴国",
   "id": "qing_industrial_drive",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "supported_game_version": "1.15.3",
-  "short_description": "由大清在山西筹办煤铁、木材、工具与建造部门，再凭五年工程拨款将工业推广到各省。",
+  "short_description": "大清从山西办矿设厂起步，再设实业内阁、请实业家执政，将实业推广至各省。",
   "tags": [],
   "relationships": [],
   "game_custom_data": {

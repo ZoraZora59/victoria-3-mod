@@ -6,3 +6,8 @@
  je_qing_industrial_drive_reason: "Shanxi's furnaces are lit. To bring machinery to the provinces, expand to a national total of 20 levels of iron mines, 10 of coal mines and 12 of tooling workshops. Meeting all three targets raises mining and manufacturing throughput by 15% for eight years.\n\nShanxi's workshops can turn local wood and iron into wrought iron tools. Research Urban Planning to adopt iron-frame construction and give those mines and workshops a major customer."
  qing_industrial_drive_mobilization: "Public Works Appropriation"
  qing_industrial_drive_dividend: "Provincial Industrial Expansion"
+ qing_industrial_drive_reform_cabinet: "Form an Industrial Cabinet"
+ qing_industrial_drive_reform_cabinet_desc: "With the Shanxi works open, the chambers of commerce petition for a seat at court. Charter their representation, invite the Industrialists into government and dismiss the Scholar-Officials. A reigning monarch who belongs to the Scholar-Officials will now back the Industrialists.\n\nWhere eligible, Serfdom gives way to Peasant Proprietorship and Traditionalism to Interventionism. The new cabinet receives a ten-year mandate. The charter outlasts it."
+ qing_industrial_drive_reform_legislation_tt: "Finish any pending land or economic law that this reform would replace."
+ qing_industrial_drive_chamber_charter: "Charter of the Chambers of Commerce"
+ qing_industrial_drive_industrial_cabinet: "Industrial Cabinet Mandate"

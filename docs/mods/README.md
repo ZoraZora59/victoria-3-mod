@@ -5,6 +5,7 @@
 | slug | 作品名与项目说明 | 一句话用途 | 依赖的模组或适配对象 |
 | --- | --- | --- | --- |
 | zhuangyuan_industry | [状元办厂](zhuangyuan_industry/README.md) | 大清钦开实学恩科，三年后按上届政绩再批一道旨。 | 无 |
+| qing_industrial_drive | [大清实业兴国](qing_industrial_drive/README.md) | 在山西试办煤铁、工具与建造，再扩至全国，推动大清工业转型。 | 无 |
 
 独立作品的依赖栏填“无”。兼容补丁单独登记一行，列出适配对象的 ID。作品版本与游戏适用范围从 `mods/<slug>/.metadata/metadata.json` 读取，详细依赖、DLC 条件和实测记录放在项目说明。
 

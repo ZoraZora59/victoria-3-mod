@@ -1,0 +1,91 @@
+﻿# State scope. Keep a project already in the construction queue with its original builder.
+qing_industrial_drive_bring_to_level = {
+	if = {
+		limit = {
+			can_construct_building = $BUILDING$
+			NOT = {
+				any_scope_building = {
+					is_building_type = $BUILDING$
+					is_under_construction = yes
+				}
+			}
+			NOT = {
+				state_has_building_type_levels = {
+					target = bt:$BUILDING$
+					value >= $LEVEL$
+				}
+			}
+		}
+		if = {
+			limit = { has_building = $BUILDING$ }
+			random_scope_building = {
+				limit = { is_building_type = $BUILDING$ }
+				save_scope_value_as = {
+					name = qing_industrial_drive_levels_to_queue
+					value = { value = $LEVEL$ subtract = level }
+				}
+			}
+			while = {
+				count = scope:qing_industrial_drive_levels_to_queue
+				start_building_construction = $BUILDING$
+			}
+		}
+		else = {
+			create_building = {
+				building = $BUILDING$
+				add_ownership = {
+					country = {
+						country = c:CHI
+						levels = $LEVEL$
+					}
+				}
+			}
+		}
+	}
+}
+
+# State scope. The caller provides the local resource cap; no project exceeds four levels.
+qing_industrial_drive_develop_resource = {
+	if = {
+		limit = { scope:qing_industrial_drive_resource_cap >= $LEVEL$ }
+		qing_industrial_drive_bring_to_level = { BUILDING = $BUILDING$ LEVEL = $LEVEL$ }
+	}
+	else_if = {
+		limit = { scope:qing_industrial_drive_resource_cap >= 3 }
+		qing_industrial_drive_bring_to_level = { BUILDING = $BUILDING$ LEVEL = 3 }
+	}
+	else_if = {
+		limit = { scope:qing_industrial_drive_resource_cap >= 2 }
+		qing_industrial_drive_bring_to_level = { BUILDING = $BUILDING$ LEVEL = 2 }
+	}
+	else_if = {
+		limit = { scope:qing_industrial_drive_resource_cap >= 1 }
+		qing_industrial_drive_bring_to_level = { BUILDING = $BUILDING$ LEVEL = 1 }
+	}
+}
+
+# Country scope. Resource caps apply to the Qing-owned part of a split state.
+qing_industrial_drive_commission_works = {
+	s:STATE_SHANXI.region_state:CHI ?= {
+		save_scope_value_as = {
+			name = qing_industrial_drive_resource_cap
+			value = "num_potential_resources(bt:building_coal_mine)"
+		}
+		qing_industrial_drive_develop_resource = { BUILDING = building_coal_mine LEVEL = 2 }
+
+		save_scope_value_as = {
+			name = qing_industrial_drive_resource_cap
+			value = "num_potential_resources(bt:building_iron_mine)"
+		}
+		qing_industrial_drive_develop_resource = { BUILDING = building_iron_mine LEVEL = 4 }
+
+		save_scope_value_as = {
+			name = qing_industrial_drive_resource_cap
+			value = "num_potential_resources(bt:building_logging_camp)"
+		}
+		qing_industrial_drive_develop_resource = { BUILDING = building_logging_camp LEVEL = 3 }
+
+		qing_industrial_drive_bring_to_level = { BUILDING = building_tooling_workshop LEVEL = 2 }
+		qing_industrial_drive_bring_to_level = { BUILDING = building_construction_sector LEVEL = 2 }
+	}
+}

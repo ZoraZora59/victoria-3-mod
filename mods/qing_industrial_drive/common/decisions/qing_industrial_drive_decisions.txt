@@ -1,0 +1,25 @@
+﻿qing_industrial_drive_launch = {
+	is_shown = {
+		exists = c:CHI
+		c:CHI ?= this
+		NOT = { has_variable = qing_industrial_drive_started }
+	}
+
+	possible = {
+		gold_reserves >= 150000
+		any_scope_state = { state_region = s:STATE_SHANXI }
+	}
+
+	when_taken = {
+		hidden_effect = { set_variable = qing_industrial_drive_started }
+		add_treasury = -150000
+		custom_tooltip = {
+			text = qing_industrial_drive_works_tt
+			qing_industrial_drive_commission_works = yes
+		}
+		add_modifier = { name = qing_industrial_drive_mobilization years = 5 }
+		add_journal_entry = { type = je_qing_industrial_drive }
+	}
+
+	ai_chance = { value = 0 }
+}

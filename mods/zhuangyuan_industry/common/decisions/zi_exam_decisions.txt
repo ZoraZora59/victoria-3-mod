@@ -4,12 +4,12 @@
 		c:CHI ?= this
 	}
 
+	# Viewing the questions is free. Check the treasury when a project is funded.
 	possible = {
 		custom_tooltip = {
 			text = zi_exam_busy_tt
 			NOT = { has_variable = zi_exam_open }
 		}
-		gold_reserves >= 50000
 		custom_tooltip = {
 			text = zi_exam_state_tt
 			OR = {

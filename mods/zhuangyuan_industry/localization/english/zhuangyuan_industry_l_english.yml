@@ -1,6 +1,7 @@
 ﻿l_english:
  zi_hold_exam: "Convene the Practical Palace Examination"
- zi_hold_exam_desc: "Set a practical question and grant £50,000 to the top graduate. A report follows in three years. Completing it unlocks a special joint commission for the next examination. Deferring the grant keeps that opportunity."
+ zi_hold_exam_desc: "Review the practical questions and pay £50,000 from gold reserves when you confirm a commission. A report follows in three years. Completing it unlocks a special joint commission for the next examination. Deferring the grant keeps that opportunity."
+ zi_exam_insufficient_funds: "Gold reserves are below £50,000. Defer the grant and reopen the examination once reserves recover."
  zi_exam_busy_tt: "The previous examination must be concluded before another can be held."
  zi_exam_state_tt: "We must own a state that can carry out at least one of the proposed projects."
  zi_close_register: "Seal the register and close the proceedings."

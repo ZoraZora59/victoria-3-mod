@@ -17,7 +17,6 @@ zi_exam.1 = {
 
 	option = {
 		name = zi_exam.1.a
-		default_option = yes
 		trigger = { zi_can_offer_machines = yes }
 		trigger_event = { id = zi_exam.11 popup = yes }
 	}
@@ -100,6 +99,7 @@ zi_exam.1 = {
 
 	option = {
 		name = zi_postpone_exam
+		default_option = yes
 		zi_close_exam = yes
 	}
 }
@@ -127,7 +127,15 @@ zi_exam.11 = {
 			desc = zi_exam.11.d
 		}
 	}
-	flavor = zi_exam.11.f
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { zi_can_fund_exam = yes } }
+				desc = zi_exam_insufficient_funds
+			}
+			desc = zi_exam.11.f
+		}
+	}
 
 	event_image = { video = "southamerica_factory_opening" }
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
@@ -137,9 +145,8 @@ zi_exam.11 = {
 
 	option = {
 		name = zi_exam.11.a
-		default_option = yes
 		trigger = {
-			gold_reserves >= 50000
+			zi_can_fund_exam = yes
 			zi_joint_factory_allowed = { BUILDING = building_tooling_workshop }
 			zi_can_develop = { REGION = s:STATE_SUZHOU BUILDING = building_tooling_workshop }
 		}
@@ -155,7 +162,7 @@ zi_exam.11 = {
 	option = {
 		name = zi_exam.11.b
 		trigger = {
-			gold_reserves >= 50000
+			zi_can_fund_exam = yes
 			zi_joint_factory_allowed = { BUILDING = building_textile_mill }
 			zi_can_develop = { REGION = s:STATE_SUZHOU BUILDING = building_textile_mill }
 		}
@@ -171,6 +178,7 @@ zi_exam.11 = {
 
 	option = {
 		name = zi_postpone_exam
+		default_option = yes
 		zi_close_exam = yes
 	}
 }
@@ -194,7 +202,15 @@ zi_exam.12 = {
 			desc = zi_exam.12.d
 		}
 	}
-	flavor = zi_exam.12.f
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { zi_can_fund_exam = yes } }
+				desc = zi_exam_insufficient_funds
+			}
+			desc = zi_exam.12.f
+		}
+	}
 
 	event_image = { video = "asia_farmers_market" }
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
@@ -204,9 +220,8 @@ zi_exam.12 = {
 
 	option = {
 		name = zi_exam.12.a
-		default_option = yes
 		trigger = {
-			gold_reserves >= 50000
+			zi_can_fund_exam = yes
 			zi_joint_mine_allowed = yes
 			zi_can_develop = { REGION = s:STATE_SHANXI BUILDING = building_coal_mine }
 		}
@@ -221,7 +236,7 @@ zi_exam.12 = {
 	option = {
 		name = zi_exam.12.b
 		trigger = {
-			gold_reserves >= 50000
+			zi_can_fund_exam = yes
 			zi_joint_mine_allowed = yes
 			zi_can_develop = { REGION = s:STATE_SHANXI BUILDING = building_iron_mine }
 		}
@@ -236,6 +251,7 @@ zi_exam.12 = {
 
 	option = {
 		name = zi_postpone_exam
+		default_option = yes
 		zi_close_exam = yes
 	}
 }
@@ -247,7 +263,15 @@ zi_exam.13 = {
 
 	title = zi_exam.13.t
 	desc = zi_exam.13.d
-	flavor = zi_exam.13.f
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { zi_can_fund_exam = yes } }
+				desc = zi_exam_insufficient_funds
+			}
+			desc = zi_exam.13.f
+		}
+	}
 
 	event_image = { video = "asia_farmers_market" }
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
@@ -257,9 +281,8 @@ zi_exam.13 = {
 
 	option = {
 		name = zi_exam.13.a
-		default_option = yes
 		trigger = {
-			gold_reserves >= 50000
+			zi_can_fund_exam = yes
 			zi_owns_exam_state = { REGION = s:STATE_HENAN }
 		}
 		zi_grant_state_modifier = { REGION = s:STATE_HENAN MODIFIER = zi_river_dikes YEARS = 6 }
@@ -269,7 +292,7 @@ zi_exam.13 = {
 	option = {
 		name = zi_exam.13.b
 		trigger = {
-			gold_reserves >= 50000
+			zi_can_fund_exam = yes
 			zi_owns_exam_state = { REGION = s:STATE_HENAN }
 		}
 		zi_grant_state_modifier = { REGION = s:STATE_HENAN MODIFIER = zi_canal_works YEARS = 6 }
@@ -279,6 +302,7 @@ zi_exam.13 = {
 
 	option = {
 		name = zi_postpone_exam
+		default_option = yes
 		zi_close_exam = yes
 	}
 }
@@ -298,7 +322,15 @@ zi_exam.14 = {
 			desc = zi_exam.14.d
 		}
 	}
-	flavor = zi_exam.14.f
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { zi_can_fund_exam = yes } }
+				desc = zi_exam_insufficient_funds
+			}
+			desc = zi_exam.14.f
+		}
+	}
 
 	event_image = { video = "asia_confucianism_shinto" }
 	icon = "gfx/interface/icons/event_icons/event_default.dds"
@@ -308,9 +340,8 @@ zi_exam.14 = {
 
 	option = {
 		name = zi_exam.14.a
-		default_option = yes
 		trigger = {
-			gold_reserves >= 50000
+			zi_can_fund_exam = yes
 			zi_joint_school_allowed = { REGION = s:STATE_EASTERN_HUBEI }
 			zi_owns_exam_state = { REGION = s:STATE_EASTERN_HUBEI }
 		}
@@ -322,7 +353,7 @@ zi_exam.14 = {
 	option = {
 		name = zi_exam.14.b
 		trigger = {
-			gold_reserves >= 50000
+			zi_can_fund_exam = yes
 			zi_joint_school_allowed = { REGION = s:STATE_SICHUAN }
 			zi_owns_exam_state = { REGION = s:STATE_SICHUAN }
 		}
@@ -334,6 +365,7 @@ zi_exam.14 = {
 
 	option = {
 		name = zi_postpone_exam
+		default_option = yes
 		zi_close_exam = yes
 	}
 }

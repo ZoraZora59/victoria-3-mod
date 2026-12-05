@@ -17,12 +17,19 @@ zi_build_project = {
 			}
 		}
 		else = {
-			create_building = {
-				building = $BUILDING$
-				add_ownership = {
-					country = { country = root levels = $NEW_LEVELS$ }
+			# The default preview reports zero when the levels are supplied through ownership.
+			bt:$BUILDING$ = { save_temporary_scope_as = zi_new_project_type }
+			custom_tooltip = {
+				text = zi_build_new_$NEW_LEVELS$_tt
+				hidden_effect = {
+					create_building = {
+						building = $BUILDING$
+						add_ownership = {
+							country = { country = root levels = $NEW_LEVELS$ }
+						}
+						reserves = 0.5
+					}
 				}
-				reserves = 0.5
 			}
 		}
 	}

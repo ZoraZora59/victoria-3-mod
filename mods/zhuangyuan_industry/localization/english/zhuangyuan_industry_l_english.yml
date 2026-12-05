@@ -1,4 +1,9 @@
 ﻿l_english:
+ zi_build_new_1_tt: "Immediately establish a level #v 1#! state-owned [SCOPE.sBuildingType('zi_new_project_type').GetName] in [THIS.GetState.GetName]."
+ zi_build_new_2_tt: "Immediately establish a level #v 2#! state-owned [SCOPE.sBuildingType('zi_new_project_type').GetName] in [THIS.GetState.GetName]."
+ zi_build_new_3_tt: "Immediately establish a level #v 3#! state-owned [SCOPE.sBuildingType('zi_new_project_type').GetName] in [THIS.GetState.GetName]."
+ zi_build_new_4_tt: "Immediately establish a level #v 4#! state-owned [SCOPE.sBuildingType('zi_new_project_type').GetName] in [THIS.GetState.GetName]."
+ zi_build_new_5_tt: "Immediately establish a level #v 5#! state-owned [SCOPE.sBuildingType('zi_new_project_type').GetName] in [THIS.GetState.GetName]."
  zi_hold_exam: "Convene the Practical Palace Examination"
  zi_hold_exam_desc: "Review the practical questions and pay £50,000 from gold reserves when you confirm a commission. A report follows in three years. Completing it unlocks a special joint commission for the next examination. Deferring the grant keeps that opportunity."
  zi_exam_insufficient_funds: "Gold reserves are below £50,000. Defer the grant and reopen the examination once reserves recover."

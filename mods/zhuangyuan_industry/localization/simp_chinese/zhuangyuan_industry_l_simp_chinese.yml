@@ -1,4 +1,9 @@
 ﻿l_simp_chinese:
+ zi_build_new_1_tt: "在[THIS.GetState.GetName]立即建成#v 1#!级国有[SCOPE.sBuildingType('zi_new_project_type').GetName]。"
+ zi_build_new_2_tt: "在[THIS.GetState.GetName]立即建成#v 2#!级国有[SCOPE.sBuildingType('zi_new_project_type').GetName]。"
+ zi_build_new_3_tt: "在[THIS.GetState.GetName]立即建成#v 3#!级国有[SCOPE.sBuildingType('zi_new_project_type').GetName]。"
+ zi_build_new_4_tt: "在[THIS.GetState.GetName]立即建成#v 4#!级国有[SCOPE.sBuildingType('zi_new_project_type').GetName]。"
+ zi_build_new_5_tt: "在[THIS.GetState.GetName]立即建成#v 5#!级国有[SCOPE.sBuildingType('zi_new_project_type').GetName]。"
  zi_hold_exam: "钦开实学恩科"
  zi_hold_exam_desc: "殿试以实务取士。开卷可先阅题，确认差事时从黄金储备拨五万镑。三年后复命，旧差办成，还能给下一届添一道专属会办题。暂缓拨银可保留会办机会。"
  zi_exam_insufficient_funds: "国库黄金储备不足 £50,000。可暂缓拨银，等储备充足后重新开科。"

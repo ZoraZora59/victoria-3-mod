@@ -1,0 +1,6 @@
+﻿# Read the treasury as an exact country script value for the funding comparison.
+zi_exam_gold_reserves = {
+	value = gold_reserves
+}
+
+zi_exam_grant_cost = 50000

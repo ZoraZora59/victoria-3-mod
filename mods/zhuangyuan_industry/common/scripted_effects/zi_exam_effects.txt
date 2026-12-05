@@ -120,7 +120,7 @@ zi_establish_sichuan_branch = {
 
 zi_authorize_project = {
 	zi_consume_legacy = yes
-	add_treasury = -50000
+	add_treasury = { value = zi_exam_grant_cost multiply = -1 }
 	trigger_event = { id = $REPORT$ years = 3 popup = yes }
 }
 

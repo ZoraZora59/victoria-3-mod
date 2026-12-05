@@ -1,7 +1,7 @@
 ﻿# All triggers begin in the commissioning country. Testing its owned states also
 # handles split regions and changes of ownership between the examination and report.
 zi_can_fund_exam = {
-	gold_reserves >= 50000
+	zi_exam_gold_reserves >= zi_exam_grant_cost
 }
 
 zi_owns_exam_state = {

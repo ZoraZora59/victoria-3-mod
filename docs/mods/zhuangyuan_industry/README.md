@@ -37,6 +37,26 @@
 
 玩家可见的改动见 [更新记录](CHANGELOG.md)。
 
+## 0.1.3 发布交付
+
+2026-12-06 已公开更新 Steam 创意工坊条目 `3850223972`。发布提交为 `c9ee77b`，标签为
+`zhuangyuan_industry/v0.1.3`。[作品页](https://steamcommunity.com/sharedfiles/filedetails/?id=3850223972) ·
+[改动说明](https://steamcommunity.com/sharedfiles/filedetails/changelog/3850223972)
+
+发布包为 `dist/zhuangyuan_industry-0.1.3.zip`，SHA-256 为
+`a727036b86efab8ade7051881c07ba834aa3b8b39d19a9ba341da1386c454816`。玩家账户已下载订阅更新，11 个文件的路径和 SHA-256
+均与 ZIP 一致。启动器的 `Initial playset` 第 5 位启用 Steam 0.1.3，六个模组的载入顺序已核对。
+
+| 检查 | 实际结果 |
+| --- | --- |
+| 新建与扩建 | 在 1.15.3 的独立游戏会话中，新建煤矿和铁矿均预览三级。实点铁矿后扣款 £50,000，建成三级铁矿。从已有一级煤矿的副本拨款，排入两级扩建。 |
+| 工坊订阅版 | 游戏日志确认从工坊目录载入。用玩家 4 月 28 日待决档副本打开「晋山开井」，煤矿预览显示在山西立即建成三级国有煤矿。实点后储备由 £12,441,792.81085 降至 £12,391,792.81085，已建三级、在建零级。 |
+| 静态与日志 | 游戏脚本解析、语法、编码、重复与覆盖检查通过，Tiger 1.19.0 零诊断。订阅版日志无本次改动相关报错。 |
+
+玩家原有 10 份存档的 SHA-256 全部一致。关机前另存 4 月 28 日待决档，游戏和测试启动器均已退出，临时发布目录与测试游戏目录已清理。
+
+已完整交付。
+
 ## 0.1.2 发布交付
 
 2026-12-06 已公开更新 Steam 创意工坊条目 `3850223972`。发布提交为 `1ff1ce6`，标签为 `zhuangyuan_industry/v0.1.2`。[作品页](https://steamcommunity.com/sharedfiles/filedetails/?id=3850223972) · [改动说明](https://steamcommunity.com/sharedfiles/filedetails/changelog/3850223972)
